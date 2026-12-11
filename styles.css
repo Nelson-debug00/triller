@@ -106,6 +106,24 @@ html.js .rv.in{opacity:1;transform:none}
   background:radial-gradient(ellipse 900px 480px at 85% 20%, rgba(225,29,72,0.13), transparent 70%),
              radial-gradient(ellipse 700px 420px at 10% 90%, rgba(180,10,40,0.08), transparent 65%);
 }
+.sec::before,
+.sec::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  height:70px;
+  pointer-events:none;
+  z-index:1;
+}
+.sec::before{
+  top:0;
+  background:linear-gradient(180deg, #050505 0%, transparent 100%);
+}
+.sec::after{
+  bottom:0;
+  background:linear-gradient(0deg, #050505 0%, transparent 100%);
+}
 .sec--tight{padding-top:1.4rem}
 .sec--tint{
   background:radial-gradient(ellipse 900px 500px at 15% 30%, rgba(225,29,72,0.14), transparent 70%),
@@ -463,6 +481,8 @@ html.js .rv.in{opacity:1;transform:none}
 /* ---------- 9. CONTACTO ---------- */
 .sec--contact{
   --mark-bg:#050505;
+  overflow:visible;
+  border-bottom:1px solid var(--rule);
   background:radial-gradient(ellipse 950px 520px at 50% 15%, rgba(225,29,72,0.16), transparent 75%),
              radial-gradient(ellipse 650px 400px at 95% 85%, rgba(180,10,40,0.1), transparent 65%);
 }
@@ -513,7 +533,12 @@ html.js .rv.in{opacity:1;transform:none}
 .ig-cta{display:block;max-width:220px;margin-inline:auto}
 
 /* ---------- 10. FOOTER ---------- */
-.ftr{padding:2.4rem 0 1.2rem;background:#0a0a0a;position:relative;z-index:2}
+.ftr{
+  padding:2.4rem 0 1.2rem;
+  background:#0a0a0a;
+  position:relative;
+  z-index:2;
+}
 .ftr-grid{display:grid;grid-template-columns:1fr;gap:1.6rem;margin-bottom:1.6rem}
 .ftr h4{font-family:var(--f-display);letter-spacing:.08em;color:var(--red);margin-bottom:.6rem;font-size:.95rem}
 .ftr a{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--muted);font-size:.88rem;padding:.22rem 0}
