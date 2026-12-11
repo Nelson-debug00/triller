@@ -277,7 +277,7 @@ html.js .rv.in{opacity:1;transform:none}
 
 /* Modelo: en móvil/tablet fluye entre título y copy */
 .hero-model{
-  position:relative;z-index:3;
+  position:relative;z-index:15;
   align-self:center;
   width:min(72vw,400px);height:auto;aspect-ratio:607/777;
   margin:0 auto;
@@ -286,8 +286,8 @@ html.js .rv.in{opacity:1;transform:none}
   border:0;
   box-shadow:none;
   filter:none;
-  -webkit-mask-image:linear-gradient(to bottom, black 78%, transparent 100%);
-  mask-image:linear-gradient(to bottom, black 78%, transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom, black 88%, transparent 100%);
+  mask-image:linear-gradient(to bottom, black 88%, transparent 100%);
 }
 
 /* Zona inferior del hero: copy + tarjeta. En móvil se apilan a la izquierda. */
