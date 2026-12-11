@@ -381,3 +381,43 @@ function showToast(msg) {
 renderCart(); // pinta carrito y contador guardados en localStorage
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+/* ---------- 13. LUZ AMBIENTAL QUE SIGUE EL CURSOR ---------- */
+const ambientGlow = document.querySelector('.ambient-glow');
+if (ambientGlow) {
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let currentX = mouseX;
+  let currentY = mouseY;
+  let isInside = false;
+
+  window.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    if (!isInside) {
+      isInside = true;
+      ambientGlow.style.opacity = '1';
+    }
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', () => {
+    isInside = false;
+    ambientGlow.style.opacity = '0';
+  });
+
+  document.addEventListener('mouseenter', e => {
+    isInside = true;
+    ambientGlow.style.opacity = '1';
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  function updateGlow() {
+    currentX += (mouseX - currentX) * 0.12;
+    currentY += (mouseY - currentY) * 0.12;
+    ambientGlow.style.setProperty('--mouse-x', `${currentX}px`);
+    ambientGlow.style.setProperty('--mouse-y', `${currentY}px`);
+    requestAnimationFrame(updateGlow);
+  }
+  requestAnimationFrame(updateGlow);
+}

@@ -57,17 +57,40 @@ body::before{
   content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.04;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
 }
+
+/* Luz ambiental roja que sigue el cursor */
+.ambient-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 420px;
+  margin-top: -210px;
+  margin-left: -210px;
+  background: radial-gradient(circle, rgba(225, 29, 72, 0.22) 0%, rgba(225, 29, 72, 0.08) 55%, transparent 80%);
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: screen;
+  transform: translate(var(--mouse-x, -500px), var(--mouse-y, -500px));
+  transition: opacity 0.3s ease;
+  opacity: 1;
+  will-change: transform;
+}
+
+@media (pointer: coarse) {
+  .ambient-glow {
+    display: none !important;
+  }
+}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
 button{font-family:inherit;cursor:pointer}
 .wrap{width:100%;max-width:none;margin-inline:auto;padding-inline:var(--pad-x);position:relative;z-index:2}
 
 /* ── Marco global: rieles verticales continuos de Header a Footer ── */
-.site-shell{padding-inline:var(--edge);min-height:100vh;min-height:100svh}
+.site-shell{padding-inline:0;min-height:100vh;min-height:100svh}
 .site-frame{
-  position:relative;width:100%;max-width:var(--frame-max);margin-inline:auto;
-  border-inline:1px solid var(--rule);
-  border-bottom:1px solid var(--rule);
+  position:relative;width:100%;max-width:none;margin-inline:auto;
 }
 /* Divisiones horizontales: cada sección cierra contra los dos rieles */
 .site-frame > .hdr{border-bottom:1px solid var(--rule)}
@@ -82,15 +105,8 @@ button{font-family:inherit;cursor:pointer}
 .site-frame main > section::after,
 .site-frame > .ftr::before,
 .site-frame > .ftr::after{
-  content:"✦";position:absolute;bottom:0;left:-.5px;z-index:8;
-  font-family:var(--f-body);font-size:11px;line-height:1;font-weight:400;
-  color:rgba(255,255,255,.45);pointer-events:none;
-  transform:translate(-50%,50%);
-  text-shadow:0 0 6px rgba(255,255,255,.12);
+  display: none !important;
 }
-.site-frame > .hdr::after,
-.site-frame main > section::after,
-.site-frame > .ftr::after{left:calc(100% + .5px)}
 
 /* Marcador técnico centrado: —  —  ✦  —  — */
 .grid-mark{
@@ -635,10 +651,8 @@ html.js .rv.in{opacity:1;transform:none}
 /* ---------- 13. BOTONES FLOTANTES ---------- */
 .fab{position:fixed;z-index:80;display:grid;place-items:center;text-decoration:none;border-radius:50%}
 .fab--wa{
-  bottom:1rem;
-  /* Se mantiene junto al marco (no sobre los rieles) también en pantallas anchas */
-  right:calc(var(--edge) + .75rem);
-  right:max(calc(var(--edge) + .75rem), calc((100vw - var(--frame-max)) / 2 + 1.25rem));
+  bottom:1.5rem;
+  right:1.5rem;
   width:66px;height:66px;
   background:radial-gradient(circle at 50% 50%,var(--bg) 0 58%,transparent 72%);
   color:var(--wa);transition:transform .25s ease;
@@ -646,9 +660,8 @@ html.js .rv.in{opacity:1;transform:none}
 .fab--wa svg{width:52px;height:52px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
 .fab--wa:hover{transform:scale(1.08)}
 .fab--top{
-  bottom:1.1rem;
-  left:calc(var(--edge) + .75rem);
-  left:max(calc(var(--edge) + .75rem), calc((100vw - var(--frame-max)) / 2 + 1.25rem));
+  bottom:1.5rem;
+  left:1.5rem;
   width:48px;height:48px;padding:0;
   background:#161616;border:2px solid var(--red);color:var(--red);
   opacity:0;visibility:hidden;transform:translateY(14px);
