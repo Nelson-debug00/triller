@@ -413,8 +413,8 @@ if (ambientGlow) {
   });
 
   function updateGlow() {
-    currentX += (mouseX - currentX) * 0.22;
-    currentY += (mouseY - currentY) * 0.22;
+    currentX += (mouseX - currentX) * 0.45;
+    currentY += (mouseY - currentY) * 0.45;
     ambientGlow.style.setProperty('--mouse-x', `${currentX}px`);
     ambientGlow.style.setProperty('--mouse-y', `${currentY}px`);
     requestAnimationFrame(updateGlow);
