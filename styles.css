@@ -277,12 +277,11 @@ html.js .rv.in{opacity:1;transform:none}
 
 /* Modelo: en móvil/tablet fluye entre título y copy */
 .hero-model{
-  position:relative;z-index:10;
+  position:relative;z-index:3;
   align-self:center;
   width:min(72vw,400px);height:auto;aspect-ratio:607/777;
   margin:0 auto;
   object-fit:cover;object-position:center bottom;pointer-events:none;
-  /* Sin sombras ni halos: la imagen se integra limpia sobre el fondo oscuro */
   background:transparent;
   border:0;
   box-shadow:none;
