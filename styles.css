@@ -99,9 +99,18 @@ html.js .rv.in{opacity:1;transform:none}
 
 /* ---------- 1. TIPOGRAFÍA DE SECCIÓN ---------- */
 .tag-marker{font-family:var(--f-mark);color:var(--yellow);font-size:1rem;letter-spacing:.04em;display:inline-block}
-.sec{position:relative;padding:3.2rem 0;overflow:hidden}
+.sec{
+  position:relative;
+  padding:3.2rem 0;
+  overflow:hidden;
+  background:radial-gradient(ellipse 900px 480px at 85% 20%, rgba(225,29,72,0.13), transparent 70%),
+             radial-gradient(ellipse 700px 420px at 10% 90%, rgba(180,10,40,0.08), transparent 65%);
+}
 .sec--tight{padding-top:1.4rem}
-.sec--tint{background:transparent}
+.sec--tint{
+  background:radial-gradient(ellipse 900px 500px at 15% 30%, rgba(225,29,72,0.14), transparent 70%),
+             radial-gradient(ellipse 800px 450px at 90% 80%, rgba(180,10,40,0.09), transparent 65%);
+}
 .sec-head{margin-bottom:2rem;max-width:640px}
 .sec-title{
   font-family:var(--f-display);font-size:clamp(1.9rem,7vw,3.4rem);
@@ -452,7 +461,11 @@ html.js .rv.in{opacity:1;transform:none}
 }
 
 /* ---------- 9. CONTACTO ---------- */
-.sec--contact{--mark-bg:#050505;background:transparent}
+.sec--contact{
+  --mark-bg:#050505;
+  background:radial-gradient(ellipse 950px 520px at 50% 15%, rgba(225,29,72,0.16), transparent 75%),
+             radial-gradient(ellipse 650px 400px at 95% 85%, rgba(180,10,40,0.1), transparent 65%);
+}
 .contact-grid{display:grid;grid-template-columns:1fr;gap:1.8rem}
 .sec--contact .hero-ctas{gap:1rem 2.4rem;margin-top:1.4rem;margin-bottom:0}
 .hours-card{
