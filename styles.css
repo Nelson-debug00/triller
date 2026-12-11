@@ -16,7 +16,7 @@
   --wine-1:#3a0007;      /* rojo vino */
   --wine-2:#1c0003;
   --red:#ff0033;         /* acento primario */
-  --red-d:#e60026;
+  --red-d:#cc0029;
   --cyan:#00e5ff;
   --green:#00ff66;
   --yellow:#ffee00;
@@ -58,54 +58,16 @@ body::before{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
 }
 
-/* Luz ambiental roja que sigue el cursor */
-.ambient-glow {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 200px;
-  height: 200px;
-  margin-top: -100px;
-  margin-left: -100px;
-  background: radial-gradient(circle, rgba(225, 29, 72, 0.38) 0%, rgba(225, 29, 72, 0.14) 50%, transparent 80%);
-  pointer-events: none;
-  z-index: 2;
-  mix-blend-mode: screen;
-  transform: translate(var(--mouse-x, -500px), var(--mouse-y, -500px));
-  transition: opacity 0.3s ease;
-  opacity: 1;
-  will-change: transform;
-}
 
-@media (pointer: coarse) {
-  .ambient-glow {
-    display: none !important;
-  }
-}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
 button{font-family:inherit;cursor:pointer}
-.wrap{width:100%;max-width:none;margin-inline:auto;padding-inline:var(--pad-x);position:relative;z-index:2}
+.wrap{width:100%;max-width:1320px;margin-inline:auto;padding-inline:var(--pad-x);position:relative;z-index:2}
 
 /* ── Marco global: rieles verticales continuos de Header a Footer ── */
 .site-shell{padding-inline:0;min-height:100vh;min-height:100svh}
 .site-frame{
   position:relative;width:100%;max-width:none;margin-inline:auto;
-}
-/* Divisiones horizontales: cada sección cierra contra los dos rieles */
-.site-frame > .hdr{border-bottom:1px solid var(--rule)}
-.site-frame main > section{position:relative;border-bottom:1px solid var(--rule)}
-/* El footer cierra con el borde inferior del propio marco (una sola línea) */
-.site-frame > .ftr{position:relative}
-
-/* Estrellas de 4 puntas exactamente sobre los cruces de la retícula */
-.site-frame > .hdr::before,
-.site-frame > .hdr::after,
-.site-frame main > section::before,
-.site-frame main > section::after,
-.site-frame > .ftr::before,
-.site-frame > .ftr::after{
-  display: none !important;
 }
 
 /* Marcador técnico centrado: —  —  ✦  —  — */
@@ -137,7 +99,7 @@ html.js .rv.in{opacity:1;transform:none}
 
 /* ---------- 1. TIPOGRAFÍA DE SECCIÓN ---------- */
 .tag-marker{font-family:var(--f-mark);color:var(--yellow);font-size:1rem;letter-spacing:.04em;display:inline-block}
-.sec{padding:3.2rem 0}
+.sec{position:relative;padding:3.2rem 0;overflow:hidden}
 .sec--tight{padding-top:1.4rem}
 .sec--tint{background:transparent}
 .sec-head{margin-bottom:2rem;max-width:640px}
@@ -270,9 +232,19 @@ html.js .rv.in{opacity:1;transform:none}
   transform:scaleY(1.35);
   transform-origin:bottom center;
 }
-.hero-wordmark-dot{
-  display:inline-block;width:.1em;height:.1em;margin:0 0 .09em;
-  background:#e11d48;vertical-align:baseline;
+.hero-cyber-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+.hero-cyber-bg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 /* Modelo: en móvil/tablet fluye entre título y copy */
@@ -304,22 +276,25 @@ html.js .rv.in{opacity:1;transform:none}
 }
 .hero-tagline{
   font-family:var(--f-display);text-transform:uppercase;color:var(--white);
-  font-size:clamp(2rem,8vw,2.6rem);line-height:.98;letter-spacing:.01em;
-  margin-bottom:.9rem;
+  font-size:clamp(3.5rem,11vw,11.5rem);font-weight:600;line-height:1.15;letter-spacing:.08em;
+  margin-bottom:1.5rem;
+  width:100%;
 }
-.hero-lede{color:rgba(255,255,255,.72);font-size:.92rem;line-height:1.55;max-width:34ch;margin-bottom:1.5rem}
+.hero-copy p {
+  margin-bottom: 2rem;
+}
 .hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.3rem}
 
 /* Tarjeta flotante: diseño personalizado (glassmorphism) */
 .hero-card{
   position:relative;z-index:21;
-  width:220px;max-width:100%;flex:none;
+  width:290px;max-width:100%;flex:none;
   background:rgba(255,255,255,.05);
   -webkit-backdrop-filter:blur(16px);
   backdrop-filter:blur(16px);
   border:1px solid rgba(255,255,255,.14);
-  border-radius:12px;
-  padding:12px;
+  border-radius:14px;
+  padding:18px;
   /* Deja aire respecto al borde inferior del Hero y al WhatsApp flotante */
   margin-bottom:4rem;
   box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);
@@ -757,7 +732,7 @@ html.js .rv.in{opacity:1;transform:none}
   }
   .hero-copy{margin:0;max-width:340px}
   /* La tarjeta sube y se separa del borde derecho para no rozar el FAB de WhatsApp */
-  .hero-card{margin-bottom:3.5rem;margin-right:3rem}
+  .hero-card{margin-bottom:3.5rem;margin-right:-2rem}
   /* Zona inferior en fila: copy a la izquierda, tarjeta flotante a la derecha.
      El modelo (absoluto y centrado) queda detrás, sin moverse. */
   .hero-bottom{
