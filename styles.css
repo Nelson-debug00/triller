@@ -25,6 +25,12 @@
   --muted:#9c9c9c;
   --wa:#22c55e;
 
+  /* Retícula arquitectónica global (marco editorial) */
+  --rule:rgba(255,255,255,.1);
+  --frame-max:1536px;
+  --edge:1rem;        /* respiro exterior del marco (móvil mx-4) */
+  --pad-x:1.25rem;    /* padding interno de sección (px-5) */
+
   --f-display:'Anton',sans-serif;       /* títulos anchos/futuristas */
   --f-body:'Space Grotesk',sans-serif;  /* texto legible */
   --f-mark:'Anton',sans-serif;          /* acento / llamadas */
@@ -38,10 +44,10 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   font-family:var(--f-body);
-  background:
-    radial-gradient(1100px 520px at 88% -8%, rgba(58,0,7,.85), transparent 62%),
-    radial-gradient(800px 420px at -10% 40%, rgba(58,0,7,.45), transparent 60%),
-    linear-gradient(180deg,var(--bg-2),var(--bg));
+  /* Fondo general a pantalla completa; el marco se dibuja por dentro */
+  background:#0b0b0c;
+  min-height:100vh;
+  min-height:100svh;
   color:var(--white);
   line-height:1.55;
   overflow-x:hidden;
@@ -54,8 +60,55 @@ body::before{
 img,svg{display:block;max-width:100%}
 a{color:inherit}
 button{font-family:inherit;cursor:pointer}
-.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:1.1rem;position:relative;z-index:2}
-.hdr .wrap,.hero .wrap{max-width:1440px}
+.wrap{width:100%;max-width:none;margin-inline:auto;padding-inline:var(--pad-x);position:relative;z-index:2}
+
+/* ── Marco global: rieles verticales continuos de Header a Footer ── */
+.site-shell{padding-inline:var(--edge);min-height:100vh;min-height:100svh}
+.site-frame{
+  position:relative;width:100%;max-width:var(--frame-max);margin-inline:auto;
+  border-inline:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+/* Divisiones horizontales: cada sección cierra contra los dos rieles */
+.site-frame > .hdr{border-bottom:1px solid var(--rule)}
+.site-frame main > section{position:relative;border-bottom:1px solid var(--rule)}
+/* El footer cierra con el borde inferior del propio marco (una sola línea) */
+.site-frame > .ftr{position:relative}
+
+/* Estrellas de 4 puntas exactamente sobre los cruces de la retícula */
+.site-frame > .hdr::before,
+.site-frame > .hdr::after,
+.site-frame main > section::before,
+.site-frame main > section::after,
+.site-frame > .ftr::before,
+.site-frame > .ftr::after{
+  content:"✦";position:absolute;bottom:0;left:-.5px;z-index:8;
+  font-family:var(--f-body);font-size:11px;line-height:1;font-weight:400;
+  color:rgba(255,255,255,.45);pointer-events:none;
+  transform:translate(-50%,50%);
+  text-shadow:0 0 6px rgba(255,255,255,.12);
+}
+.site-frame > .hdr::after,
+.site-frame main > section::after,
+.site-frame > .ftr::after{left:calc(100% + .5px)}
+
+/* Marcador técnico centrado: —  —  ✦  —  — */
+.grid-mark{
+  position:absolute;left:50%;bottom:0;z-index:9;
+  transform:translate(-50%,50%);
+  display:flex;align-items:center;gap:9px;
+  padding:0 12px;background:var(--mark-bg,#0b0b0c);
+  color:rgba(255,255,255,.45);font-size:12px;line-height:1;
+  pointer-events:none;white-space:nowrap;
+}
+.grid-mark-bar{display:block;width:clamp(14px,3vw,26px);height:1px;background:rgba(255,255,255,.34)}
+.grid-mark-star{
+  display:block;font-size:12px;line-height:1;
+  color:rgba(255,255,255,.85);
+  text-shadow:0 0 10px rgba(255,255,255,.55);
+  transform:translateY(-.5px);
+}
+
 .tx-red{color:var(--red)}
 .mini-note{font-size:.8rem;color:var(--muted)}
 
@@ -89,7 +142,7 @@ html.js .rv.in{opacity:1;transform:none}
 .hdr{
   position:sticky;top:0;z-index:60;
   background:rgba(13,13,13,.86);backdrop-filter:blur(8px);
-  border-bottom:1px solid rgba(255,255,255,.1);
+  border-bottom:1px solid var(--rule);
   transition:box-shadow .3s ease;
 }
 .hdr.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.55);border-color:rgba(255,0,51,.35)}
@@ -165,21 +218,20 @@ html.js .rv.in{opacity:1;transform:none}
    Estructura a prueba de zoom: título y copy en flujo normal dentro de un
    flex column con space-between. El modelo solo se superpone en desktop. */
 .hero{
-  position:relative;z-index:2;overflow:hidden;
+  --mark-bg:#0b0b0c;
+  position:relative;z-index:2;overflow:visible;
   padding:0;
   background:#0b0b0c;
   color:var(--white);
-  border-bottom:1px solid rgba(255,255,255,.1);
+  border-bottom:1px solid var(--rule);
 }
 
 .hero-in{
-  --frame-x:1.5rem;          /* respiro exterior del contenido (24px) */
-  --frame-pad:1.25rem;       /* padding interno del marco (20px) */
   position:relative;
   display:flex;flex-direction:column;justify-content:space-between;
   min-height:calc(100vh - 64px);
   min-height:calc(100svh - 64px);
-  padding:1.25rem calc(var(--frame-x) + var(--frame-pad)) 1.25rem;
+  padding-block:1.25rem;
   container-type:inline-size;
 }
 
@@ -253,6 +305,8 @@ html.js .rv.in{opacity:1;transform:none}
   border:1px solid rgba(255,255,255,.14);
   border-radius:12px;
   padding:12px;
+  /* Deja aire respecto al borde inferior del Hero y al WhatsApp flotante */
+  margin-bottom:4rem;
   box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);
   transition:transform .25s ease,border-color .25s ease;
 }
@@ -408,7 +462,7 @@ html.js .rv.in{opacity:1;transform:none}
 }
 
 /* ---------- 9. CONTACTO ---------- */
-.sec--contact{background:linear-gradient(0deg,var(--wine-2),transparent)}
+.sec--contact{--mark-bg:#1c0003;background:linear-gradient(0deg,var(--wine-2),transparent)}
 .contact-grid{display:grid;grid-template-columns:1fr;gap:1.8rem}
 .sec--contact .hero-ctas{gap:1rem 2.4rem;margin-top:1.4rem;margin-bottom:0}
 .hours-card{
@@ -456,7 +510,7 @@ html.js .rv.in{opacity:1;transform:none}
 .ig-cta{display:block;max-width:220px;margin-inline:auto}
 
 /* ---------- 10. FOOTER ---------- */
-.ftr{border-top:1px solid var(--line);padding:2.4rem 0 1.2rem;background:#0a0a0a;position:relative;z-index:2}
+.ftr{padding:2.4rem 0 1.2rem;background:#0a0a0a;position:relative;z-index:2}
 .ftr-grid{display:grid;grid-template-columns:1fr;gap:1.6rem;margin-bottom:1.6rem}
 .ftr h4{font-family:var(--f-display);letter-spacing:.08em;color:var(--red);margin-bottom:.6rem;font-size:.95rem}
 .ftr a{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--muted);font-size:.88rem;padding:.22rem 0}
@@ -468,11 +522,11 @@ html.js .rv.in{opacity:1;transform:none}
 .ftr-copy{text-align:center;font-size:.78rem;color:#666;border-top:1px dashed #262626;padding-top:1rem}
 
 /* ---------- 11. CATÁLOGO ---------- */
-.cat-head{padding:2.6rem 0 1.6rem;background:radial-gradient(600px 300px at 15% 0%,rgba(58,0,7,.9),transparent 65%)}
+.cat-head{--mark-bg:#0d0d0d;padding:2.6rem 0 1.6rem;background:radial-gradient(600px 300px at 15% 0%,rgba(58,0,7,.9),transparent 65%)}
 .cat-title{font-family:var(--f-display);font-size:clamp(2.1rem,9vw,4.4rem);line-height:1;text-transform:uppercase;margin:.3rem 0 .6rem}
 
 /* Chips de filtro: scroll horizontal táctil */
-.filters-bar{position:sticky;top:64px;z-index:50;background:rgba(13,13,13,.92);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+.filters-bar{position:sticky;top:64px;z-index:50;background:rgba(13,13,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .chips{
   display:flex;gap:.6rem;overflow-x:auto;padding:.7rem .1rem;
   -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;
@@ -581,13 +635,21 @@ html.js .rv.in{opacity:1;transform:none}
 /* ---------- 13. BOTONES FLOTANTES ---------- */
 .fab{position:fixed;z-index:80;display:grid;place-items:center;text-decoration:none;border-radius:50%}
 .fab--wa{
-  bottom:1rem;right:1rem;width:66px;height:66px;background:transparent;color:var(--wa);
-  transition:transform .25s ease;
+  bottom:1rem;
+  /* Se mantiene junto al marco (no sobre los rieles) también en pantallas anchas */
+  right:calc(var(--edge) + .75rem);
+  right:max(calc(var(--edge) + .75rem), calc((100vw - var(--frame-max)) / 2 + 1.25rem));
+  width:66px;height:66px;
+  background:radial-gradient(circle at 50% 50%,var(--bg) 0 58%,transparent 72%);
+  color:var(--wa);transition:transform .25s ease;
 }
 .fab--wa svg{width:52px;height:52px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
 .fab--wa:hover{transform:scale(1.08)}
 .fab--top{
-  bottom:1.1rem;left:1.1rem;width:48px;height:48px;padding:0;
+  bottom:1.1rem;
+  left:calc(var(--edge) + .75rem);
+  left:max(calc(var(--edge) + .75rem), calc((100vw - var(--frame-max)) / 2 + 1.25rem));
+  width:48px;height:48px;padding:0;
   background:#161616;border:2px solid var(--red);color:var(--red);
   opacity:0;visibility:hidden;transform:translateY(14px);
   transition:opacity .3s ease,transform .3s ease,visibility .3s,background .2s ease,color .2s ease;
@@ -613,6 +675,7 @@ html.js .rv.in{opacity:1;transform:none}
 
 /* ---- ≥ 640px : tablet pequeña ---- */
 @media (min-width:640px){
+  :root{--edge:1.5rem;--pad-x:2rem}   /* sm:mx-6 sm:px-8 */
   .combos-grid{grid-template-columns:repeat(2,1fr)}
   .pay-grid{grid-template-columns:repeat(2,1fr)}
   .p-grid{grid-template-columns:repeat(2,1fr)}   /* 2 columnas en tablet */
@@ -641,18 +704,12 @@ html.js .rv.in{opacity:1;transform:none}
   .burger{justify-self:end}
   /* CTA "Catálogo" anclado a la derecha, sin afectar el centrado del menú */
   .nav-cta{
-    position:absolute;right:clamp(1.5rem,4vw,3.5rem);top:50%;
+    position:absolute;right:var(--pad-x);top:50%;
     transform:translateY(-50%);margin-top:0;
   }
   /* Conserva el centrado vertical al hacer hover/active (evita que salte fuera del header) */
   .nav-cta:hover,.nav-cta:focus-visible{transform:translate(-2px,calc(-50% - 2px))}
   .nav-cta:active{transform:translate(1px,calc(-50% + 1px))}
-  .wrap{max-width:1440px;padding-inline:clamp(1.5rem,4vw,3.5rem)}
-  .hero-in{
-    --frame-x:2.5rem;        /* 40px de respiro exterior */
-    --frame-pad:1.75rem;     /* 28px de padding interno */
-    padding-inline:calc(var(--frame-x) + var(--frame-pad));
-  }
   .filters-bar{top:72px}
 
   .hero-tagline{font-size:clamp(2rem,3.2vw,3rem)}
@@ -667,13 +724,14 @@ html.js .rv.in{opacity:1;transform:none}
 
 /* ---- ≥ 1024px : modelo superpuesto, título y copy en flujo ---- */
 @media (min-width:1024px){
+  :root{--edge:2.5rem;--pad-x:3rem}
   .hero-in{
-    --frame-pad:2rem;        /* 32px de padding interno */
     --hero-lift:2.25rem;     /* sube la fila inferior ~36px */
     min-height:calc(100vh - 72px);
     min-height:calc(100svh - 72px);
-    /* Más aire abajo: eleva copy y tarjeta sin salir del flujo flex */
-    padding:1.5rem calc(var(--frame-x) + var(--frame-pad)) calc(1.5rem + var(--hero-lift));
+    /* Más aire abajo: eleva copy y tarjeta sin salir del flujo flex.
+       Solo vertical: el padding lateral lo aporta .wrap (px-5/8/12). */
+    padding-block:1.5rem calc(1.5rem + var(--hero-lift));
     /* Separación mínima garantizada entre "TRILLER." y la fila inferior,
        incluso en pantallas bajas o con zoom */
     gap:clamp(2rem,6vh,4rem);
@@ -686,6 +744,8 @@ html.js .rv.in{opacity:1;transform:none}
     object-fit:cover;object-position:center bottom;
   }
   .hero-copy{margin:0;max-width:340px}
+  /* La tarjeta sube y se separa del borde derecho para no rozar el FAB de WhatsApp */
+  .hero-card{margin-bottom:3.5rem;margin-right:3rem}
   /* Zona inferior en fila: copy a la izquierda, tarjeta flotante a la derecha.
      El modelo (absoluto y centrado) queda detrás, sin moverse. */
   .hero-bottom{
@@ -696,25 +756,9 @@ html.js .rv.in{opacity:1;transform:none}
 
 /* ---- ≥ 1200px : escritorio ancho ---- */
 @media (min-width:1200px){
-  .wrap{padding-inline:3.5rem}
-  .nav-cta{right:3.5rem}
-
   .combos-grid{grid-template-columns:repeat(4,1fr)}
   .pay-grid{grid-template-columns:repeat(4,1fr)}
   .p-grid{grid-template-columns:repeat(4,1fr)}   /* 4 columnas */
-}
-
-/* ---- ≥ 1536px : Full HD (1920×1080) ----
-   Header y Hero comparten el mismo ancho máximo y padding lateral para que
-   logo y CTA lleguen más cerca de los extremos. El resto de pantallas
-   conserva el encuadre original (1440px). */
-@media (min-width:1536px){
-  .hdr .wrap,
-  .hero .wrap{
-    max-width:1536px;
-    padding-inline:3.5rem;   /* mismo respiro lateral en Header y Hero */
-  }
-  .nav-cta{right:3.5rem}     /* el CTA se ancla al mismo borde que el Hero */
 }
 
 /* ---- Accesibilidad: reducir movimiento (conserva feedback de estado) ---- */
