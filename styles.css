@@ -478,7 +478,7 @@ html.js .rv.in{opacity:1;transform:none}
 }
 
 /* ---------- 9. CONTACTO ---------- */
-.sec--contact{--mark-bg:#1c0003;background:linear-gradient(0deg,var(--wine-2),transparent)}
+.sec--contact{--mark-bg:#050505;background:transparent}
 .contact-grid{display:grid;grid-template-columns:1fr;gap:1.8rem}
 .sec--contact .hero-ctas{gap:1rem 2.4rem;margin-top:1.4rem;margin-bottom:0}
 .hours-card{
