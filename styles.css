@@ -459,7 +459,7 @@ html.js .rv.in{opacity:1;transform:none}
 /* Borde punteado gris con hover rojo, acorde con los acentos de la página */
 .ship-block{
   border:2px dashed #3a3a3a;padding:1.4rem 1.2rem;
-  background:linear-gradient(150deg,#150304,var(--panel));
+  background:var(--panel);
   transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease;
 }
 .ship-block:hover{
