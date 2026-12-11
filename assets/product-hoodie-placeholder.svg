@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 230" role="img" aria-label="Placeholder de producto: reemplazar por foto real">
+  <title>Placeholder de producto — reemplazar por foto real</title>
+  <path d="M62 32c14-13 62-13 76 0l32 22-15 31-13-8v121c-28 8-54 8-82 0V77l-13 8-15-31Z" fill="#efefef"/>
+  <path d="M84 33c1 17 31 17 32 0" fill="none" stroke="#cfcfcf" stroke-width="3"/>
+  <path d="M92 54v22M108 54v22" stroke="#ff0033" stroke-width="3" stroke-linecap="round"/>
+  <path d="M84 128h32v34H84z" fill="#dcdcdc"/>
+</svg>

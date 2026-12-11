@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo ★ TRILLER</title>
+  <meta name="description" content="Catálogo Triller: babytees, oversized, boxyfit, hoodies, shorts y baggy pants. Arma tu carrito y pide por WhatsApp.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="catalogo">
+
+  <!-- ══════════ HEADER con indicador de carrito ══════════ -->
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <a class="brand" href="index.html" aria-label="Triller, inicio">
+        <img class="brand-logo" src="assets/logo_final.png" alt="TRILLER" width="40" height="40">
+        <span class="brand-name">TRILLER</span>
+      </a>
+
+      <nav class="nav" id="mainNav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="index.html#combos" class="nav-link">Combos</a>
+        <a href="index.html#pagos" class="nav-link">Pagos</a>
+        <a href="index.html#envios" class="nav-link">Envíos</a>
+        <a href="index.html#contacto" class="nav-link">Contacto</a>
+        <a href="catalogo.html" class="btn btn--sm btn--solid nav-cta" aria-current="page">Catálogo ↗</a>
+      </nav>
+
+      <!-- Carrito: indicador con contador -->
+      <button class="cart-btn" id="openDrawer" aria-label="Abrir carrito de compras">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M2.5 3h2.1l2.5 11.4a1.8 1.8 0 0 0 1.8 1.4h8.7a1.8 1.8 0 0 0 1.7-1.4L21 7H5.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="9.2" cy="20" r="1.55" fill="currentColor"/>
+          <circle cx="17.8" cy="20" r="1.55" fill="currentColor"/>
+        </svg>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+      </button>
+
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ══════════ CABECERA DEL CATÁLOGO ══════════ -->
+    <section class="cat-head">
+      <div class="wrap">
+        <h1 class="cat-title">CATÁLOGO</h1>
+        <p class="sec-sub">Selecciona <strong>talla</strong> y <strong>color de estampado</strong> en cada prenda y añade al carrito.</p>
+      </div>
+    </section>
+
+    <!-- ══════════ FILTROS (chips deslizables en móvil) ══════════ -->
+    <div class="filters-bar">
+      <div class="wrap">
+        <div class="chips" role="tablist" aria-label="Filtros de categoría">
+          <button class="chip on" data-filter="all">Todos</button>
+          <button class="chip" data-filter="babytees">Babytees</button>
+          <button class="chip" data-filter="oversized">Oversized</button>
+          <button class="chip" data-filter="boxyfit">Boxyfit</button>
+          <button class="chip" data-filter="hoodies">Hoodies</button>
+          <button class="chip" data-filter="shorts">Shorts</button>
+          <button class="chip" data-filter="pants">Baggy Pants</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ GRID DE PRODUCTOS (render dinámico) ══════════ -->
+    <section class="sec sec--tight">
+      <div class="wrap">
+        <div class="p-grid" id="productGrid"><!-- tarjetas generadas por JS --></div>
+        <p class="empty-note" id="emptyNote" hidden>✦ No hay prendas en esta categoría… por ahora.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="ftr">
+    <div class="wrap ftr-grid">
+      <div>
+        <a class="brand brand--ftr" href="index.html">
+          <img class="brand-logo" src="assets/logo_final.png" alt="TRILLER" width="40" height="40">
+          <span class="brand-name">TRILLER<small>.VE</small></span>
+        </a>
+        <p class="ftr-slogan tag-marker">"En la búsqueda constante por la libertad del estilo."</p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="index.html#combos">Combos</a>
+        <a href="index.html#pagos">Pagos</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <a href="https://wa.me/584246445255" target="_blank" rel="noopener"><svg class="ftr-ic ftr-ic--wa" viewBox="0 0 34 34" aria-hidden="true"><path d="M17,0C8.7,0,2,6.7,2,15c0,3.4,1.1,6.6,3.2,9.2l-2.1,6.4c-0.1,0.4,0,0.8,0.3,1.1C3.5,31.9,3.8,32,4,32c0.1,0,0.3,0,0.4-0.1l6.9-3.1C13.1,29.6,15,30,17,30c8.3,0,15-6.7,15-15S25.3,0,17,0z"/><path fill="#FFFFFF" d="M25.7,20.5c-0.4,1.2-1.9,2.2-3.2,2.4C22.2,23,21.9,23,21.5,23c-0.8,0-2-0.2-4.1-1.1c-2.4-1-4.8-3.1-6.7-5.8L10.7,16C10.1,15.1,9,13.4,9,11.6c0-2.2,1.1-3.3,1.5-3.8c0.5-0.5,1.2-0.8,2-0.8c0.2,0,0.3,0,0.5,0c0.7,0,1.2,0.2,1.7,1.2l0.4,0.8c0.3,0.8,0.7,1.7,0.8,1.8c0.3,0.6,0.3,1.1,0,1.6c-0.1,0.3-0.3,0.5-0.5,0.7c-0.1,0.2-0.2,0.3-0.3,0.3c-0.1,0.1-0.1,0.1-0.2,0.2c0.3,0.5,0.9,1.4,1.7,2.1c1.2,1.1,2.1,1.4,2.6,1.6l0,0c0.2-0.2,0.4-0.6,0.7-0.9l0.1-0.2c0.5-0.7,1.3-0.9,2.1-0.6c0.4,0.2,2.6,1.2,2.6,1.2l0.2,0.1c0.3,0.2,0.7,0.3,0.9,0.7C26.2,18.5,25.9,19.8,25.7,20.5z"/></svg>WhatsApp +58 424-6445255</a>
+        <a href="https://instagram.com/triller.ve" target="_blank" rel="noopener"><svg class="ftr-ic" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="url(#ig-g1)"/><rect x="2" y="2" width="28" height="28" rx="6" fill="url(#ig-g2)"/><rect x="2" y="2" width="28" height="28" rx="6" fill="url(#ig-g3)"/><path d="M23 10.5C23 11.3284 22.3284 12 21.5 12C20.6716 12 20 11.3284 20 10.5C20 9.67157 20.6716 9 21.5 9C22.3284 9 23 9.67157 23 10.5Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M16 21C18.7614 21 21 18.7614 21 16C21 13.2386 18.7614 11 16 11C13.2386 11 11 13.2386 11 16C11 18.7614 13.2386 21 16 21ZM16 19C17.6569 19 19 17.6569 19 16C19 14.3431 17.6569 13 16 13C14.3431 13 13 14.3431 13 16C13 17.6569 14.3431 19 16 19Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M6 15.6C6 12.2397 6 10.5595 6.65396 9.27606C7.2292 8.14708 8.14708 7.2292 9.27606 6.65396C10.5595 6 12.2397 6 15.6 6H16.4C19.7603 6 21.4405 6 22.7239 6.65396C23.8529 7.2292 24.7708 8.14708 25.346 9.27606C26 10.5595 26 12.2397 26 15.6V16.4C26 19.7603 26 21.4405 25.346 22.7239C24.7708 23.8529 23.8529 24.7708 22.7239 25.346C21.4405 26 19.7603 26 16.4 26H15.6C12.2397 26 10.5595 26 9.27606 25.346C8.14708 24.7708 7.2292 23.8529 6.65396 22.7239C6 21.4405 6 19.7603 6 16.4V15.6ZM15.6 8H16.4C18.1132 8 19.2777 8.00156 20.1779 8.0751C21.0548 8.14674 21.5032 8.27659 21.816 8.43597C22.5686 8.81947 23.1805 9.43139 23.564 10.184C23.7234 10.4968 23.8533 10.9452 23.9249 11.8221C23.9984 12.7223 24 13.8868 24 15.6V16.4C24 18.1132 23.9984 19.2777 23.9249 20.1779C23.8533 21.0548 23.7234 21.5032 23.564 21.816C23.1805 22.5686 22.5686 23.1805 21.816 23.564C21.5032 23.7234 21.0548 23.8533 20.1779 23.9249C19.2777 23.9984 18.1132 24 16.4 24H15.6C13.8868 24 12.7223 23.9984 11.8221 23.9249C10.9452 23.8533 10.4968 23.7234 10.184 23.564C9.43139 23.1805 8.81947 22.5686 8.43597 21.816C8.27659 21.5032 8.14674 21.0548 8.0751 20.1779C8.00156 19.2777 8 18.1132 8 16.4V15.6C8 13.8868 8.00156 12.7223 8.0751 11.8221C8.14674 10.9452 8.27659 10.4968 8.43597 10.184C8.81947 9.43139 9.43139 8.81947 10.184 8.43597C10.4968 8.27659 10.9452 8.14674 11.8221 8.0751C12.7223 8.00156 13.8868 8 15.6 8Z" fill="white"/><defs><radialGradient id="ig-g1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(12 23) rotate(-55.3758) scale(25.5196)"><stop stop-color="#B13589"/><stop offset="0.79309" stop-color="#C62F94"/><stop offset="1" stop-color="#8A3AC8"/></radialGradient><radialGradient id="ig-g2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(11 31) rotate(-65.1363) scale(22.5942)"><stop stop-color="#E0E8B7"/><stop offset="0.444662" stop-color="#FB8A2E"/><stop offset="0.71474" stop-color="#E2425C"/><stop offset="1" stop-color="#E2425C" stop-opacity="0"/></radialGradient><radialGradient id="ig-g3" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0.500002 3) rotate(-8.1301) scale(38.8909 8.31836)"><stop offset="0.156701" stop-color="#406ADC"/><stop offset="0.467799" stop-color="#6A45BE"/><stop offset="1" stop-color="#6A45BE" stop-opacity="0"/></radialGradient></defs></svg>Instagram @triller.ve</a>
+      </div>
+    </div>
+    <p class="ftr-copy">© <span id="year">2025</span> TRILLER (@triller.ve) — Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- ══════════ DRAWER CARRITO ══════════ -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="drawer-hd">
+      <h3>🛒 TU CARRITO</h3>
+      <button class="drawer-x" id="closeDrawer" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-ft">
+      <p class="drawer-total">SUBTOTAL <strong id="cartTotal">$0,00</strong></p>
+      <button class="btn btn--wa btn--torn btn--block" id="checkoutBtn">Finalizar pedido por WhatsApp</button>
+      <button class="btn btn--ghost btn--sm btn--block" id="clearCart">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <!-- ══════════ BOTONES FLOTANTES ══════════ -->
+  <a class="fab fab--wa" href="https://wa.me/584246445255" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 34 34" aria-hidden="true">
+      <path fill="currentColor" d="M17,0C8.7,0,2,6.7,2,15c0,3.4,1.1,6.6,3.2,9.2l-2.1,6.4c-0.1,0.4,0,0.8,0.3,1.1C3.5,31.9,3.8,32,4,32
+        c0.1,0,0.3,0,0.4-0.1l6.9-3.1C13.1,29.6,15,30,17,30c8.3,0,15-6.7,15-15S25.3,0,17,0z"/>
+      <path fill="#FFFFFF" d="M25.7,20.5c-0.4,1.2-1.9,2.2-3.2,2.4C22.2,23,21.9,23,21.5,23c-0.8,0-2-0.2-4.1-1.1c-2.4-1-4.8-3.1-6.7-5.8
+        L10.7,16C10.1,15.1,9,13.4,9,11.6c0-2.2,1.1-3.3,1.5-3.8c0.5-0.5,1.2-0.8,2-0.8c0.2,0,0.3,0,0.5,0c0.7,0,1.2,0.2,1.7,1.2l0.4,0.8
+        c0.3,0.8,0.7,1.7,0.8,1.8c0.3,0.6,0.3,1.1,0,1.6c-0.1,0.3-0.3,0.5-0.5,0.7c-0.1,0.2-0.2,0.3-0.3,0.3c-0.1,0.1-0.1,0.1-0.2,0.2
+        c0.3,0.5,0.9,1.4,1.7,2.1c1.2,1.1,2.1,1.4,2.6,1.6l0,0c0.2-0.2,0.4-0.6,0.7-0.9l0.1-0.2c0.5-0.7,1.3-0.9,2.1-0.6
+        c0.4,0.2,2.6,1.2,2.6,1.2l0.2,0.1c0.3,0.2,0.7,0.3,0.9,0.7C26.2,18.5,25.9,19.8,25.7,20.5z"/>
+    </svg>
+  </a>
+  <button class="fab fab--top" id="toTop" aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
