@@ -63,11 +63,11 @@ body::before{
   position: fixed;
   top: 0;
   left: 0;
-  width: 320px;
-  height: 320px;
-  margin-top: -160px;
-  margin-left: -160px;
-  background: radial-gradient(circle, rgba(225, 29, 72, 0.32) 0%, rgba(225, 29, 72, 0.12) 50%, transparent 80%);
+  width: 200px;
+  height: 200px;
+  margin-top: -100px;
+  margin-left: -100px;
+  background: radial-gradient(circle, rgba(225, 29, 72, 0.38) 0%, rgba(225, 29, 72, 0.14) 50%, transparent 80%);
   pointer-events: none;
   z-index: 2;
   mix-blend-mode: screen;
