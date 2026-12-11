@@ -45,7 +45,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   font-family:var(--f-body);
   /* Fondo general a pantalla completa; el marco se dibuja por dentro */
-  background:#0b0b0c;
+  background:#050505;
   min-height:100vh;
   min-height:100svh;
   color:var(--white);
