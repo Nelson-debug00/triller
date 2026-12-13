@@ -33,6 +33,7 @@
 
   --f-display:'Anton',sans-serif;       /* títulos anchos/futuristas */
   --f-body:'Space Grotesk',sans-serif;  /* texto legible */
+  --f-clean:'Plus Jakarta Sans',var(--f-body),sans-serif; /* sans limpia para combos */
   --f-mark:'Anton',sans-serif;          /* acento / llamadas */
 
   /* Bordes rasgados estilo sticker */
@@ -132,9 +133,11 @@ html.js .rv.in{opacity:1;transform:none}
 .sec-head{margin-bottom:2rem;max-width:640px}
 .sec-title{
   font-family:var(--f-display);font-size:clamp(1.9rem,7vw,3.4rem);
-  letter-spacing:.02em;line-height:1.02;text-transform:uppercase;margin:.35rem 0 .6rem;
-  position:relative;display:inline-block;
+  letter-spacing:.07em;line-height:1.02;text-transform:uppercase;margin:.35rem 0 .6rem;
+  position:relative;display:inline-block;color:#fff;
 }
+/* Título completo en blanco, incluidas las palabras acento */
+.sec-title .tx-red{color:#fff}
 /* Línea fina y recta bajo el título */
 .sec-title::after{
   content:"";display:block;height:2px;margin-top:.45em;width:100%;
@@ -409,16 +412,22 @@ html.js .rv.in{opacity:1;transform:none}
 
 /* ---------- 6. COMBOS ---------- */
 .combos-grid{display:grid;grid-template-columns:1fr;gap:1.6rem}
+/* Tarjetas de producto: superficie editorial oscura, definida sobre la luz roja */
 .combo{
-  position:relative;background:var(--panel);border:1.5px solid var(--line);
-  padding:1.4rem 1.2rem 1.5rem;
+  position:relative;
+  background:#121215;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:14px;
+  padding:.9rem 1.2rem 1.5rem;
   display:flex;flex-direction:column;
-  box-shadow:7px 7px 0 rgba(255,0,51,.28);
-  clip-path:polygon(0 1.5%,1.5% 0,98.5% 0,100% 2%,100% 98%,98% 100%,2% 100%,0 97.5%);
-  transition:transform .25s ease,box-shadow .25s ease;
+  box-shadow:0 14px 32px rgba(0,0,0,.42);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
 }
-.combo:hover{transform:translateY(-5px);box-shadow:11px 11px 0 rgba(0,229,255,.45)}
-.combo--feat{border-color:var(--red);background:linear-gradient(160deg,#1c0407,var(--panel) 55%)}
+.combo:hover{
+  transform:translateY(-.25rem);
+  border-color:rgba(225,29,72,.9);
+  box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 0 1px rgba(225,29,72,.35),0 0 22px rgba(225,29,72,.2);
+}
 .combo-num{
   position:absolute;top:-12px;left:-8px;z-index:2;
   font-family:var(--f-display);font-size:.72rem;letter-spacing:.1em;
@@ -426,16 +435,29 @@ html.js .rv.in{opacity:1;transform:none}
   clip-path:var(--torn-1);
 }
 .combo-num--hot{background:var(--red);color:#fff}
-.combo-art{margin:.6rem 0 .8rem}
-.combo-art svg{width:130px;height:auto;margin-inline:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6));transition:transform .35s ease}
+.combo-art{
+  margin:0 -1.4rem .8rem;
+  aspect-ratio:6/5;
+  display:flex;align-items:center;justify-content:center;
+  padding:0 1.5rem;
+  overflow:hidden;
+}
+.combo-img{
+  display:block;width:100%;height:100%;object-fit:contain;border-radius:8px;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.6));
+}
+.combo-art svg{width:auto;height:100%;max-width:100%;margin-inline:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6));transition:transform .35s ease}
 .combo:hover .combo-art svg{transform:rotate(-4deg) scale(1.06)}
-.combo-name{font-family:var(--f-display);font-size:1.25rem;letter-spacing:.04em;margin-bottom:.35rem}
-.combo-desc{font-size:.85rem;color:var(--muted);margin-bottom:1rem;min-height:2.6em}
+.combo-name{
+  font-family:var(--f-clean);font-size:1rem;font-weight:500;line-height:1.3;
+  color:#fff;letter-spacing:0;margin-bottom:.45rem;
+}
 .combo-price{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:1.1rem}
-.combo-cta{margin-top:auto;align-self:flex-start}
+.combo-cta{margin-top:auto;align-self:stretch;width:100%;padding:.8rem 1rem;text-align:center}
 /* Precio como texto normal en amarillo */
 .sticker-price{
-  font-family:var(--f-display);font-size:1.35rem;color:var(--yellow);
+  font-family:var(--f-clean);font-size:.875rem;font-weight:600;
+  font-variant-numeric:tabular-nums;color:#FACC15;
 }
 .sticker-price--ask{font-size:1.05rem;color:var(--yellow)}
 .before{color:#777;text-decoration:line-through;font-size:.82rem}
@@ -694,6 +716,47 @@ html.js .rv.in{opacity:1;transform:none}
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* ---------- 15. LIGHTBOX (imágenes ampliadas) ---------- */
+.combo-img,.p-fig img{cursor:zoom-in}
+.lightbox{
+  position:fixed;inset:0;z-index:95;
+  display:grid;place-items:center;
+  padding:clamp(1rem,4vw,3rem);
+  background:rgba(5,5,5,.9);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:0;transition:opacity .25s ease;
+}
+.lightbox[hidden]{display:none}
+.lightbox.show{opacity:1}
+.lightbox-panel{
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;gap:.8rem;
+  max-width:min(1100px,92vw);max-height:88vh;
+  padding:clamp(1rem,3vw,1.5rem) clamp(3rem,10vw,5rem);
+  background:
+    radial-gradient(120% 90% at 50% 28%, #262626 0%, #161616 52%, #0a0a0a 100%);
+  border:2px solid var(--red);
+  border-radius:14px;
+  box-shadow:0 0 0 1px rgba(255,0,51,.35),0 0 34px rgba(255,0,51,.4),0 30px 80px rgba(0,0,0,.7);
+  transform:scale(.96);transition:transform .3s cubic-bezier(.2,.8,.25,1);
+}
+.lightbox.show .lightbox-panel{transform:scale(1)}
+.lightbox-img{
+  display:block;max-width:100%;max-height:72vh;width:auto;height:auto;
+  object-fit:contain;border-radius:8px;
+}
+.lightbox-x{
+  position:absolute;top:.85rem;right:.85rem;
+  z-index:2;
+  width:38px;height:38px;padding:0;
+  display:grid;place-items:center;
+  background:none;border:1px solid rgba(255,0,51,.6);border-radius:8px;color:rgba(255,255,255,.72);
+  font-size:1.3rem;font-weight:300;line-height:1;
+  transition:color .18s ease,border-color .18s ease,background .18s ease;
+}
+.lightbox-x:hover,.lightbox-x:focus-visible{color:#fff;border-color:var(--red);background:rgba(255,0,51,.12)}
+.lightbox-x:focus-visible{outline:2px solid rgba(255,255,255,.45);outline-offset:2px}
+
 /* ═══════════════════════════════════════════════════════════
    MEDIA QUERIES PROGRESIVAS (mobile-first ↑)
    ═══════════════════════════════════════════════════════════ */
@@ -702,6 +765,8 @@ html.js .rv.in{opacity:1;transform:none}
 @media (min-width:640px){
   :root{--edge:1.5rem;--pad-x:2rem}   /* sm:mx-6 sm:px-8 */
   .combos-grid{grid-template-columns:repeat(2,1fr)}
+  .combo-name{font-size:1.125rem}
+  .sticker-price{font-size:1rem}
   .pay-grid{grid-template-columns:repeat(2,1fr)}
   .p-grid{grid-template-columns:repeat(2,1fr)}   /* 2 columnas en tablet */
   .ftr-grid{grid-template-columns:1fr 1fr}

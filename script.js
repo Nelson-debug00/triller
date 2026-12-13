@@ -279,6 +279,55 @@ document.querySelectorAll('.combo-cta').forEach(btn => {
   });
 });
 
+/* ---------- 6b. LIGHTBOX: ampliar imágenes de producto/combo ---------- */
+const lightbox      = document.getElementById('lightbox');
+const lightboxImg   = document.getElementById('lightboxImg');
+const lightboxClose = document.getElementById('lightboxClose');
+const ZOOMABLE      = '.combo-img, .p-fig img';
+let lightboxTrigger = null;
+
+function openLightbox(img) {
+  if (!lightbox || !lightboxImg) return;
+  lightboxTrigger = img;
+  lightboxImg.src = img.currentSrc || img.src;
+  lightboxImg.alt = img.alt || '';
+  lightbox.hidden = false;
+  requestAnimationFrame(() => lightbox.classList.add('show'));
+  document.body.style.overflow = 'hidden';
+  lightboxClose?.focus();
+}
+
+function closeLightbox() {
+  if (!lightbox || lightbox.hidden) return;
+  lightbox.classList.remove('show');
+  setTimeout(() => { lightbox.hidden = true; lightboxImg.src = ''; }, 250);
+  document.body.style.overflow = '';
+  lightboxTrigger?.focus();
+  lightboxTrigger = null;
+}
+
+/* Accesibilidad: las imágenes ampliables se comportan como botones */
+document.querySelectorAll(ZOOMABLE).forEach(img => {
+  img.tabIndex = 0;
+  img.setAttribute('role', 'button');
+  img.setAttribute('aria-label', `${img.alt || 'Imagen'} — ampliar`);
+});
+
+document.addEventListener('click', e => {
+  const img = e.target.closest?.(ZOOMABLE);
+  if (img) openLightbox(img);
+});
+document.addEventListener('keydown', e => {
+  if (!lightbox || lightbox.hidden) return;
+  if (e.key === 'Escape') closeLightbox();
+});
+document.addEventListener('keydown', e => {
+  const img = e.target.closest?.(ZOOMABLE);
+  if (img && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLightbox(img); }
+});
+lightboxClose?.addEventListener('click', closeLightbox);
+lightbox?.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+
 /* ---------- 7. DRAWER: abrir / cerrar ---------- */
 const drawer = document.getElementById('drawer');
 const scrim  = document.getElementById('scrim');

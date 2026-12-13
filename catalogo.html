@@ -130,8 +130,8 @@
     <div class="drawer-body" id="cartItems"></div>
     <div class="drawer-ft">
       <p class="drawer-total">SUBTOTAL <strong id="cartTotal">$0,00</strong></p>
-      <button class="btn btn--wa btn--torn btn--block" id="checkoutBtn">Finalizar pedido por WhatsApp</button>
-      <button class="btn btn--ghost btn--sm btn--block" id="clearCart">Vaciar carrito</button>
+      <button class="btn btn--solid btn--block" id="checkoutBtn">Finalizar pedido por WhatsApp</button>
+      <button class="btn btn--sm btn--solid btn--block" id="clearCart">Vaciar carrito</button>
     </div>
   </aside>
 
@@ -152,6 +152,14 @@
       <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </button>
+
+  <!-- ══════════ LIGHTBOX (imágenes ampliadas) ══════════ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de la imagen" hidden>
+    <div class="lightbox-panel">
+      <button class="lightbox-x" id="lightboxClose" type="button" aria-label="Cerrar vista ampliada">✕</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
