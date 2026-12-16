@@ -122,43 +122,63 @@
 
         <div class="combos-grid">
           <!-- Combo 1 -->
-          <article class="combo rv">
-            <div class="combo-art"><img class="combo-img" src="assets/2babytees (1).png" alt="2 × babytees de TRILLER" loading="lazy" decoding="async"></div>
-            <h3 class="combo-name">2 × Babytees</h3>
-            <div class="combo-price">
-              <span class="sticker-price">$35</span>
+          <article class="combo rv" tabindex="0" data-combo-id="camisa-choppers" data-combo-price="35" data-combo-name="Camisa Choppers" data-back="assets/camisaChoppersSinFondo.png" data-kind="tee">
+            <div class="combo-art"><img class="combo-img" src="assets/camisaChoppersEspaldaNBGRECORTE.png" alt="Camisa Choppers" loading="lazy" decoding="async"></div>
+            <h3 class="combo-name">Camisa Choppers</h3>
+            <div class="combo-meta">
+              <div class="sizes combo-sizes" role="group" aria-label="Talla">
+                <button type="button" class="size" data-size="S">S</button>
+                <button type="button" class="size on" data-size="M">M</button>
+                <button type="button" class="size" data-size="L">L</button>
+              </div>
+              <span class="sticker-price">$35.00</span>
             </div>
-            <button class="btn btn--sm btn--solid combo-cta" data-combo="Combo 2× Babytees — $35">Pedir este combo</button>
+            <button class="btn btn--sm btn--solid combo-cta" data-combo="Combo 2× Babytees — $35.00">Añadir al carrito</button>
           </article>
 
           <!-- Combo 2 -->
-          <article class="combo rv">
+          <article class="combo rv" tabindex="0" data-combo-id="hoodie-baggy" data-combo-price="48.50" data-combo-name="Hoodie + Baggy Pants" data-back="assets/combo-hoodieBaggy.png" data-kind="hoodie">
             <div class="combo-art"><img class="combo-img" src="assets/hoodieBaggy (1).png" alt="Hoodie estampado + baggy pants de TRILLER" loading="lazy" decoding="async"></div>
             <h3 class="combo-name">Hoodie + Baggy Pants</h3>
-            <div class="combo-price">
-              <span class="sticker-price">$48,50</span>
+            <div class="combo-meta">
+              <div class="sizes combo-sizes" role="group" aria-label="Talla">
+                <button type="button" class="size" data-size="S">S</button>
+                <button type="button" class="size on" data-size="M">M</button>
+                <button type="button" class="size" data-size="L">L</button>
+              </div>
+              <span class="sticker-price">$48.50</span>
             </div>
-            <button class="btn btn--sm btn--solid combo-cta" data-combo="Combo Hoodie + Baggy Pants — $48,50">Pedir este combo</button>
+            <button class="btn btn--sm btn--solid combo-cta" data-combo="Combo Hoodie + Baggy Pants — $48.50">Añadir al carrito</button>
           </article>
 
           <!-- Combo 3 -->
-          <article class="combo rv">
+          <article class="combo rv" tabindex="0" data-combo-id="2-hoodies" data-combo-price="48" data-combo-name="2 x Hoodies" data-back="assets/combo-2hoodies.png" data-kind="hoodie">
             <div class="combo-art"><img class="combo-img" src="assets/2hoodies (1).png" alt="2 x Hoodies de TRILLER" loading="lazy" decoding="async"></div>
             <h3 class="combo-name">2 x Hoodies</h3>
-            <div class="combo-price">
-              <span class="sticker-price">$48</span>
+            <div class="combo-meta">
+              <div class="sizes combo-sizes" role="group" aria-label="Talla">
+                <button type="button" class="size" data-size="S">S</button>
+                <button type="button" class="size on" data-size="M">M</button>
+                <button type="button" class="size" data-size="L">L</button>
+              </div>
+              <span class="sticker-price">$48.00</span>
             </div>
-            <button class="btn btn--sm btn--solid combo-cta" data-combo="Combo Boxyfit + Baggy Pants — desde $48">Pedir este combo</button>
+            <button class="btn btn--sm btn--solid combo-cta" data-combo="Combo Boxyfit + Baggy Pants — desde $48.00">Añadir al carrito</button>
           </article>
 
           <!-- Combo 4 -->
-          <article class="combo rv">
+          <article class="combo rv" tabindex="0" data-combo-id="2-oversized" data-combo-price="42" data-combo-name="2 x Oversized" data-back="assets/combo-2oversized.png" data-kind="tee">
             <div class="combo-art"><img class="combo-img" src="assets/2oversized (1).png" alt="2 x Oversized de TRILLER" loading="lazy" decoding="async"></div>
             <h3 class="combo-name">2 x Oversized</h3>
-            <div class="combo-price">
-              <span class="sticker-price">$42</span>
+            <div class="combo-meta">
+              <div class="sizes combo-sizes" role="group" aria-label="Talla">
+                <button type="button" class="size" data-size="S">S</button>
+                <button type="button" class="size on" data-size="M">M</button>
+                <button type="button" class="size" data-size="L">L</button>
+              </div>
+              <span class="sticker-price">$42.00</span>
             </div>
-            <button class="btn btn--sm btn--solid combo-cta" data-combo="Combo Shorts + Baggy Pants — desde $42">Pedir este combo</button>
+            <button class="btn btn--sm btn--solid combo-cta" data-combo="Combo Shorts + Baggy Pants — desde $42.00">Añadir al carrito</button>
           </article>
         </div>
       </div>
@@ -321,7 +341,7 @@
     </div>
     <div class="drawer-body" id="cartItems"><!-- items dinámicos --></div>
     <div class="drawer-ft">
-      <p class="drawer-total">SUBTOTAL <strong id="cartTotal">$0,00</strong></p>
+      <p class="drawer-total">SUBTOTAL <strong id="cartTotal">$0.00</strong></p>
       <button class="btn btn--solid btn--block" id="checkoutBtn">Finalizar pedido por WhatsApp</button>
       <button class="btn btn--sm btn--solid btn--block" id="clearCart">Vaciar carrito</button>
     </div>
@@ -344,6 +364,106 @@
       <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </button>
+
+  <!-- ══════════ PDP: DETALLE DE COMBO (modal) ══════════ -->
+  <div class="pdp" id="pdp" role="dialog" aria-modal="true" aria-labelledby="pdpName" hidden>
+    <div class="pdp-panel">
+      <button class="pdp-x" id="pdpClose" type="button" aria-label="Cerrar detalle">✕</button>
+      <div class="pdp-grid">
+        <div class="pdp-media">
+          <div class="pdp-stage">
+            <img class="pdp-img" id="pdpImg" src="" alt="">
+          </div>
+          <div class="pdp-views" role="group" aria-label="Vistas del producto">
+            <button class="pdp-view on" type="button" data-view="front" aria-pressed="true">
+              <img id="pdpFrontThumb" src="" alt="">
+              <span>Frente</span>
+            </button>
+            <button class="pdp-view" type="button" data-view="back" aria-pressed="false">
+              <img id="pdpBackThumb" src="" alt="">
+              <span>Espalda</span>
+            </button>
+          </div>
+          <button class="pdp-measure-btn" id="pdpMeasure" type="button">
+            <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M3 3h18v18H3z M3 9h18M9 3v18" stroke="currentColor" stroke-width="2"/></svg>
+            <span>VER MEDIDAS.</span>
+            <svg viewBox="0 0 24 24" fill="none" width="14" height="14"><path d="M7 17L17 7M7 7h10v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <div class="pdp-info">
+          <div class="pdp-header-top">
+            <p class="pdp-kicker" id="pdpKicker">OCP001 / BLANCO.</p>
+          </div>
+          <h3 class="pdp-title" id="pdpName">Combo</h3>
+          <p class="pdp-subtitle">Elige cuántas quieres de cada talla.</p>
+
+          <div class="pdp-price-block">
+            <div class="pdp-main-price"><strong id="pdpUnit">$13.00</strong></div>
+          </div>
+
+          <div class="pdp-sizes-list">
+            <div class="pdp-size-row">
+              <button type="button" class="size on" data-size="S">S</button>
+              <div class="pdp-qty-stepper">
+                <button type="button" class="pdp-q-minus" aria-label="Restar">−</button>
+                <span class="pdp-q-val">0</span>
+                <button type="button" class="pdp-q-plus" aria-label="Sumar">+</button>
+              </div>
+            </div>
+            <div class="pdp-size-row">
+              <button type="button" class="size" data-size="M">M</button>
+              <div class="pdp-qty-stepper">
+                <button type="button" class="pdp-q-minus" aria-label="Restar">−</button>
+                <span class="pdp-q-val">0</span>
+                <button type="button" class="pdp-q-plus" aria-label="Sumar">+</button>
+              </div>
+            </div>
+            <div class="pdp-size-row">
+              <button type="button" class="size" data-size="L">L</button>
+              <div class="pdp-qty-stepper">
+                <button type="button" class="pdp-q-minus" aria-label="Restar">−</button>
+                <span class="pdp-q-val">0</span>
+                <button type="button" class="pdp-q-plus" aria-label="Sumar">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pdp-summary-box">
+            <div class="pdp-summary-text">
+              <strong id="pdpSummaryCount">0 prendas</strong> · <span id="pdpSummaryTotal">Subtotal $0.00</span>
+            </div>
+          </div>
+
+          <div class="pdp-actions">
+            <button class="btn btn--solid pdp-add" id="pdpAdd" type="button">
+              <span>Añadir al carrito</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ MODAL: TABLA DE MEDIDAS ══════════ -->
+  <div class="sizes-modal" id="sizesModal" role="dialog" aria-modal="true" aria-labelledby="sizesTitle" hidden>
+    <div class="sizes-panel">
+      <button class="pdp-x" id="sizesClose" type="button" aria-label="Cerrar tabla de medidas">✕</button>
+      <p class="pdp-kicker">Guía de tallas</p>
+      <h3 class="sizes-title" id="sizesTitle">Ver medidas</h3>
+      <p class="sizes-sub">Medidas de la prenda en centímetros.</p>
+      <table class="sizes-table">
+        <thead>
+          <tr><th>Talla</th><th>Ancho</th><th>Largo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>S</td><td>48 cm</td><td>68 cm</td></tr>
+          <tr><td>M</td><td>51 cm</td><td>71 cm</td></tr>
+          <tr><td>L</td><td>54 cm</td><td>74 cm</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 
   <!-- ══════════ LIGHTBOX (imágenes ampliadas) ══════════ -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de la imagen" hidden>
